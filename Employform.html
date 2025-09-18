@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Employee Info</title>
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  
+    <style>
+    	body{
+    		background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+    	}
+        .card{
+        	margin: 50px;
+        	padding: 10px;
+        	border: 2px solid black;
+        	border-radius: 15px;
+        	box-shadow: 5px 10px #888888;
+        	background-color: #e6f2ff;
+            width: 800px;
+            height: auto;
+        }
+        .form-control{
+        	width: 100%;
+        	height: 40px;
+        	border: 2px solid black;
+        	border-radius: 10px;
+        	padding: 5px;
+        }
+    </style>
+
+</head>
+<body style="background-color: aliceblue;">
+
+	<!-- Bootstrap Navbar -->
+	<nav class="navbar navbar-inverse navbar-fixed-top">
+	  <div class="container-fluid">
+	    <div class="navbar-header">
+	      <a class="navbar-brand" href="#">Company</a>
+	    </div>
+	    <ul class="nav navbar-nav">
+	      <li class="active"><a href="#">Home</a></li>
+	      <li><a href="#">Employees</a></li>
+	      <li><a href="#">Departments</a></li>
+	      <li><a href="#">About</a></li>
+	    </ul>
+	  </div>
+	</nav>
+
+	<!-- Employee Form -->
+    <div class="card text-center form-group">
+	    <h2 style="color:#000080; font-family:Trebuchet MS;"><b>Employee Information !</b></h2>
+	    
+	    <form action="#" method="post" name="empform" onsubmit="return validate()" enctype="multipart/form-data">
+		
+        <!-- Name + Email -->
+        <div class="row">
+			<div class="col-lg-2"></div>
+			<div class="col-lg-1" style="font-size: large;"> Name:</div>
+			<div class="col-lg-3"><input type="text" name="txtname" class="form-control" required></div>
+            <div class="col-lg-1" style="font-size: large;">Email:</div>
+            <div class="col-lg-3"><input type="email" name="txtemail" class="form-control" required></div>
+			<div class="col-lg-2"></div>
+		</div>
+		
+		<br>
+		
+		<!-- Department / Mobile / Salary -->
+		<div class="row">
+			<div class="col-lg-2"></div>
+			<div class="col-lg-3">Department:</div>
+			<div class="col-lg-3">Mobile Number:</div>
+			<div class="col-lg-3">Salary:</div>
+			<div class="col-lg-1"></div>
+		</div>
+		
+        <br>
+		<div class="row">
+			<div class="col-lg-2"></div>
+			<div class="col-lg-3"><select name="txtdept" class="form-control" required>
+				<option selected>Select Your Department</option>
+				<option>IT</option>
+				<option>Finance</option>
+				<option>HR</option>
+				<option>Sale & Marketing</option>
+				<option>R&D</option>
+				<option>Customer Support</option>
+			</select></div>
+			<div class="col-lg-3"><input type="text" name="txtmno" class="form-control" required></div>
+			<div class="col-lg-3"><input type="number" name="txtsal" class="form-control" required></div>
+			<div class="col-lg-1"></div>
+		</div>
+		
+		<br>
+		
+		<!-- Post / Gender / DOB -->
+		<div class="row">
+			<div class="col-lg-2"></div>
+			<div class="col-lg-3">Post:</div>
+			<div class="col-lg-3">Gender:</div>
+			<div class="col-lg-3">Date Of Birth:</div>
+			<div class="col-lg-1"></div>
+		</div>
+		
+        <br>
+		<div class="row">
+			<div class="col-lg-2"></div>
+			<div class="col-lg-3"><select name="txtpost" class="form-control" required>
+				<option>Select Post</option>
+				<option>Executive</option>
+				<option>Manager</option>
+				<option>Officer</option>
+				<option>Team Lead</option>
+                <option>Other</option>
+			</select></div>
+			<div class="col-lg-3"><select name="txtgen" class="form-control" required>
+				<option>Select Gender</option>
+				<option>Male</option>
+				<option>Female</option>
+				<option>Transgender</option>
+			</select></div>
+			<div class="col-lg-3"><input type="date" name="txtdate" class="form-control" required></div>
+			<div class="col-lg-1"></div>
+		</div>
+		
+		<br>
+		
+        <!-- Address + Emergency Contact -->
+		<div class="row">
+			<div class="col-lg-2"></div>
+			<div class="col-lg-3">Address:</div>
+			<div class="col-lg-3">Emergency Contact:</div>
+			<div class="col-lg-3">Work Experience (Years):</div>
+			<div class="col-lg-1"></div>
+		</div>
+		
+        <br>
+		<div class="row">
+			<div class="col-lg-2"></div>
+			<div class="col-lg-3"><textarea name="txtaddress" class="form-control" rows="2" required></textarea></div>
+			<div class="col-lg-3"><input type="text" name="txtemergency" class="form-control" required></div>
+			<div class="col-lg-3"><input type="number" name="txtexp" class="form-control" min="0" required></div>
+			<div class="col-lg-1"></div>
+		</div>
+		
+        <br>
+        
+        <!-- Joining Date + Upload -->
+        <div class="row">
+			<div class="col-lg-2"></div>
+			<div class="col-lg-3">Joining Date:</div>
+			<div class="col-lg-3">Upload Resume:</div>
+			<div class="col-lg-3">Profile Picture:</div>
+			<div class="col-lg-1"></div>
+		</div>
+		
+        <br>
+        <div class="row">
+			<div class="col-lg-2"></div>
+			<div class="col-lg-3"><input type="date" name="txtjoining" class="form-control" required></div>
+			<div class="col-lg-3"><input type="file" name="txtresume" class="form-control" accept=".pdf,.doc,.docx" required></div>
+			<div class="col-lg-3"><input type="file" name="txtphoto" class="form-control" accept="image/*" required></div>
+			<div class="col-lg-1"></div>
+		</div>
+        
+		<br><br>
+		
+		<!-- Submit Reset -->
+		<div class="row">
+			<div class="col-lg-4"></div>
+			<div class="col-lg-2">
+				<input type="submit" class="btn btn-primary btn-lg" value="Submit">
+			</div>
+            <div class="col-lg-3">
+				<input class="btn btn-danger btn-lg" type="reset" value="Reset">
+			</div>
+		</div>
+		
+		</form>
+    </div>
+
+</body>
+</html>
